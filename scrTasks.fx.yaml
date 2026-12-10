@@ -310,7 +310,22 @@ Screens:
             FontWeight: =""
             InputTextPlaceholder: ="Select members"
             ItemDisplayText: =ThisItem.'Mail'
-            Items: "=  \r\n With(\r\n    {\r\n _varStart: 41 , //Add member IDs assigned by your teacher\r\n_varEnd: 50 }, \r\n\r\n \r\n Filter(\r\n    Office365Users.SearchUserV2({searchTerm: \"member\"}).value,\r\n    Lower(Mail) in ForAll(\r\n            Sequence(_varEnd - _varStart + 1, _varStart, 1),\r\n\r\n        \"member\" & Text(Value,"00") & \"@lumifydemo.com\"\r\n    )\r\n)\r\n )\r\n"
+            Items:              
+            With(
+                {
+             _varStart: 41 , //Add member IDs assigned by your teacher
+            _varEnd: 50 }, 
+            
+             
+             Filter(
+                Office365Users.SearchUserV2({searchTerm: "member"}).value,
+                Lower(Mail) in ForAll(
+                        Sequence(_varEnd - _varStart + 1, _varStart, 1),
+            
+                    "member" & Text(Value,"00") & "@lumifydemo.com"
+                )
+            )
+             )
             Size: =0
             Visible: =!varAddRecord
             X: =969
